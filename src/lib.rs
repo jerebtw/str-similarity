@@ -14,6 +14,14 @@ pub struct BestMatchResult {
 pub fn compare_two_strings(first: &str, second: &str) -> f64 {
   let first_len = first.len();
   let second_len = second.len();
+
+  if first_len == 0 && second_len == 0 {
+    return 1.0;
+  }
+  if first_len == 0 || second_len == 0 {
+    return 0.0;
+  }
+
   let mut d = vec![0; (first_len + 1) * (second_len + 1)];
 
   for i in 0..=first_len {
@@ -84,6 +92,12 @@ mod tests {
 
   #[test]
   fn check_compare() {
+    let result: f64 = compare_two_strings("", "");
+    assert_eq!(result, 1.0);
+    let result: f64 = compare_two_strings("Night", "");
+    assert_eq!(result, 0.0);
+    let result: f64 = compare_two_strings("", "Nacht");
+    assert_eq!(result, 0.0);
     let result: f64 = compare_two_strings("Night", "Nacht");
     assert_eq!(result, 0.6);
     let result: f64 = compare_two_strings("Night Night Night", "Night Night Night");
