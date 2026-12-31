@@ -30,17 +30,13 @@ pub fn compare_two_strings(first: &str, second: &str) -> f64 {
   for i in 0..=first_len {
     d[i * (second_len + 1)] = i;
   }
-  for j in 0..=second_len {
-    d[j] = j;
+  for (j, cell) in d.iter_mut().take(second_len + 1).enumerate() {
+    *cell = j;
   }
 
   for i in 1..=first_len {
     for j in 1..=second_len {
-      let cost = if first[i - 1] == second[j - 1] {
-        0
-      } else {
-        1
-      };
+      let cost = if first[i - 1] == second[j - 1] { 0 } else { 1 };
       d[i * (second_len + 1) + j] = min(
         d[(i - 1) * (second_len + 1) + j] + 1,
         min(
@@ -48,11 +44,7 @@ pub fn compare_two_strings(first: &str, second: &str) -> f64 {
           d[(i - 1) * (second_len + 1) + j - 1] + cost,
         ),
       );
-      if i > 1
-        && j > 1
-        && first[i - 1] == second[j - 2]
-        && first[i - 2] == second[j - 1]
-      {
+      if i > 1 && j > 1 && first[i - 1] == second[j - 2] && first[i - 2] == second[j - 1] {
         d[i * (second_len + 1) + j] = min(
           d[i * (second_len + 1) + j],
           d[(i - 2) * (second_len + 1) + j - 2] + 1,
