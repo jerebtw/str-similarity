@@ -57,15 +57,8 @@ pub fn compare_two_strings(first: &str, second: &str) -> f64 {
     - (d[first_len * (second_len + 1) + second_len] as f64) / cmp::max(first_len, second_len) as f64
 }
 
-/// Scores `string` against every item in `arr` and finds the best match.
-///
-/// Returns `None` if `arr` is empty. The first item wins a tie.
 #[inline]
-pub fn find_best_match(string: &str, arr: Vec<&str>) -> Option<BestMatchResult> {
-  if arr.is_empty() {
-    return None;
-  }
-
+pub fn find_best_match(string: &str, arr: Vec<&str>) -> BestMatchResult {
   let mut result: Vec<MatchResult> = vec![];
   let mut best_result_index: usize = 0;
 
@@ -82,10 +75,10 @@ pub fn find_best_match(string: &str, arr: Vec<&str>) -> Option<BestMatchResult> 
     }
   }
 
-  Some(BestMatchResult {
+  BestMatchResult {
     best_result_index,
     result,
-  })
+  }
 }
 
 #[cfg(test)]
@@ -121,18 +114,13 @@ mod tests {
 
   #[test]
   fn check_best_match_non_ascii() {
-    let result = find_best_match("日本", vec!["中国", "日本"]).unwrap();
+    let result = find_best_match("日本", vec!["中国", "日本"]);
     assert_eq!(result.best_result_index, 1);
   }
 
   #[test]
-  fn check_best_match_empty() {
-    assert!(find_best_match("Night", vec![]).is_none());
-  }
-
-  #[test]
   fn check_best_match() {
-    let result = find_best_match("Night", vec!["Nacht", "Night", "Nacht"]).unwrap();
+    let result = find_best_match("Night", vec!["Nacht", "Night", "Nacht"]);
     assert_eq!(result.result.len(), 3);
     assert_eq!(result.result[0].score, 0.6);
     assert_eq!(result.result[1].score, 1.0);
@@ -141,8 +129,7 @@ mod tests {
     let result = find_best_match(
       "Night Night Night",
       vec!["Nacht Nacht Nacht", "Night Night Night", "Night"],
-    )
-    .unwrap();
+    );
     assert_eq!(result.result.len(), 3);
     assert_eq!(result.result[0].score, 0.6470588235294117);
     assert_eq!(result.result[1].score, 1.0);
