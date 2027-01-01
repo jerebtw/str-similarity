@@ -2,4 +2,4 @@
 
 <p align="center">A string similarity library</p>
 
-Uses Levenshtein distance
+Uses the optimal string alignment distance: Levenshtein distance, plus swapping two adjacent characters counts as a single edit.
